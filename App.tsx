@@ -1,35 +1,50 @@
-import React, { useState } from 'react';
-import { SafeAreaView, StyleSheet, View, StatusBar } from 'react-native';
-import GreetingCard from './src/components/GreetingCard';
-import NameInput from './src/components/NameInput';
+import React from 'react';
+import { SafeAreaView, StyleSheet, View, Text, StatusBar } from 'react-native';
+import Counter from './src/components/counter';
 
-const App: React.FC = () => {
-  // 🔥 Typed state
-  const [userName, setUserName] = useState<string>('Bhai');
-
-  // 🔥 Typed handler
-  const handleNameSubmit = (name: string): void => {
-    setUserName(name);
-  };
-
+const App = () => {
   return (
-    <SafeAreaView style={styles.container}>
-      <StatusBar barStyle="light-content" />
-      <View style={styles.content}>
-        <GreetingCard name={userName} />
-        <NameInput onSubmit={handleNameSubmit} />
+    <SafeAreaView style={styles.safeArea}>
+      <StatusBar barStyle="light-content" backgroundColor="#0f172a" />
+
+      <View style={styles.container}>
+        <Text style={styles.heading}>🔥 Counter App</Text>
+
+        <View style={styles.card}>
+          <Counter />
+        </View>
       </View>
     </SafeAreaView>
   );
 };
-
 const styles = StyleSheet.create({
+  safeArea: {
+    flex: 1,
+    backgroundColor: '#0f172a', // dark navy
+  },
   container: {
     flex: 1,
-    backgroundColor: '#f5f5f5',
+    padding: 20,
   },
-  content: {
-    marginTop: 50,
+  heading: {
+    color: '#f8fafc',
+    fontSize: 26,
+    fontWeight: '700',
+    marginBottom: 20,
+  },
+  card: {
+    backgroundColor: '#ffffff',
+    borderRadius: 16,
+    padding: 20,
+
+    // Android shadow
+    elevation: 5,
+
+    // iOS shadow
+    shadowColor: '#000',
+    shadowOpacity: 0.1,
+    shadowRadius: 10,
+    shadowOffset: { width: 0, height: 4 },
   },
 });
 
